@@ -65,3 +65,19 @@
 - **Task 1 & 2 Wiring & Bring-up:** Confirmed 3.3 V direct drive works without a 74HCT245 shifter once the ribbon cable free end is wired using the mirrored **View B** pinout (`CLK`/`LAT` swapped causes total blackout; `A`/`B`/`C`/`D` disconnected folds rows into horizontal bands; unplugging `R2`/`G2`/`B2` drops that color channel in the lower 16 rows). Moved `G2` from boot strapping pin `GPIO 12` to `GPIO 21` to prevent reset hang.
 - **Two-Controller Justification:** Separating I2S DMA panel refresh (ESP32 DevKit) from I2S MEMS microphone sampling and BMI270 IMU polling (M5StickC-S3) avoids DMA/interrupt contention and keeps animations non-blocking (`millis()`-based) even if the UART link disconnects.
 - **Task 3 Reflection:** Built a non-blocking Tilt Theremin on M5StickC-S3; with one more hour, I would add a `BtnB` toggle to quantize continuous frequencies into a pentatonic scale.
+
+---
+
+## 🏗️ Installation Constraints (Heat, Mounting & Fault Tolerance)
+- **Thermal & Power Margin:** Full-white duty draws >3.3 A and heats the rear PCB rapidly; capping firmware luminance at `setBrightness8(96)` (~38%) keeps current below 1.7 A with stable 5 V rail headroom and minimal heat buildup.
+- **Physical Mounting & Diffuser:** Rigid frame mounting with strain relief on both the 16-pin HUB75 ribbon and thick 5 V power leads prevents intermittent `CLK`/`LAT` blackouts; a front acrylic diffuser blends individual 5 mm pitch LEDs into a continuous glow.
+- **Graceful Degradation (Fault Handling):** Because rendering runs on a non-blocking `millis()` loop, if the UART link drops or the M5StickC-S3 sensor node disconnects, the ESP32 panel controller falls back seamlessly to its autonomous ambient breathing cycle without freezing.
+
+---
+
+## 🤝 Agreed Learning (Pod Discussion)
+1. **Ribbon Orientation Matters Most:** The free end of a HUB75 flat cable mirrors pin pairs left-to-right (**View B**); swapping `CLK` and `LAT` results in a completely dark panel even when firmware runs cleanly.
+2. **Avoid Boot Strapping Pins for Data:** Using `GPIO 12` (`MTDI`) for `G2` risks brownout/boot loops on reset; reassigning `G2` to a safe GPIO (`GPIO 21` / `GPIO 18`) eliminates random upload and boot failures.
+3. **Two-Controller Separation Pays Off:** Offloading I2S MEMS audio RMS calculation and BMI270 IMU polling to the M5StickC-S3 keeps the ESP32 I2S DMA matrix refresh completely jitter-free.
+4. **Half-Duplex Audio Constraint:** On the M5StickC-S3 (ES8311 codec), microphone recording and speaker output cannot run simultaneously—interactive instruments must gate audio output (e.g., via `BtnA`) or use an external output device.
+5. **Core Joint Takeaway:** *Hardware pinout verification and power budgeting must happen before writing animation logic—AI scaffolding accelerates code structure, but physical signal and ground integrity decide whether first light succeeds.*
