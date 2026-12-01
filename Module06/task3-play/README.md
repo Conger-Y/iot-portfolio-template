@@ -1,3 +1,6 @@
+
+
+
 ﻿# Task 3 — Tilt Theremin (Pocket Light & Sound Instrument)
 
 **Story Hook:** Someone wants to play expressive music in a quiet museum corner without knowing music theory, because tilting a glowing pocket wand lets anyone intuitively feel pitch through color and sound.
@@ -8,3 +11,5 @@
 3. **Failure Mode:** Rapid wrist shaking causes abrupt pitch jumps because raw accelerometer values are not low-pass filtered; rapid `BtnA` tapping can also produce faint speaker clicks.
 4. **Demo Video:** `./demo-task3.mp4` *(record a 30-second clip tilting the Stick and holding BtnA)*.
 5. **Next Step (With One More Hour):** Add a scale-quantizer mode toggled by `BtnB` so players can snap frequencies to a pentatonic scale and never hit a dissonant note.
+
+https://github.com/user-attachments/assets/e95cff11-12c7-49c8-bba5-9fcd7abad024
