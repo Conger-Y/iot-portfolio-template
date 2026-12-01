@@ -53,7 +53,7 @@
 | 100 % | ~3.30 A+ | 4.78 V | No | Supply sag risk; capped in firmware |
 
 - **Why 1/16 Scan Differs from WS2812B:** Unlike WS2812B strips where each LED latches its own PWM state over a single data wire, a 1/16-scan HUB75 matrix multiplexes 32 rows into 16 pairs (row `n` and row `n+16` lit simultaneously via `R1/G1/B1` and `R2/G2/B2`). Only 1/16 of the LEDs are energized at any instant, requiring continuous high-speed I2S DMA refreshing; phone cameras capture rolling-shutter beat bands against this multiplex scan rate.
-![Uploading 4777193291873798a701e1aa5ffef131.jpg…]()
+
  ### 25 %
  <img width="1080" height="1919" alt="e0e1bbaf768b0910bab1852ab65c6250" src="https://github.com/user-attachments/assets/6327f42b-0c85-46c1-ab20-f92d24b93b35" />
  ### 50 %
