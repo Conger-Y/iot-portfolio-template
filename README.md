@@ -21,7 +21,7 @@ My personal profile and expectations, you can find [here](Module01/README.md#tas
 - [Module 3 – Sensor Characterization, Calibration & Data Quality](Module03/README.md), [Reflection 3](Reflections/03ref.md)
 - [Module 4 – Liquid Measurement & Sensor Selection](Module%204/github%20%283%29.md), [Reflection 4](Reflections/ref04.md)
 - [Module 5 – LEDs & Light as Output](Module05/module_05_lab_report%20%281%29.md), [Reflection 5](Reflections/ref05.md)
-- [Module 6 – LED Animation, Sound & Interactive Installations]([[Module06/README.md](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Module06/README.md)], 
+- [Module 6 – LED Animation, Sound & Interactive Installations](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Module06/README.md), 
   [Reflection 6]([Reflections/ref06.md](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Reflections/ref06.md))
 - [Module 7 – Motors & Motion Actuators](Module01/README.md), 
   [Reflection 7]([Reflections/ref07.md](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Reflections/ref07.md))
