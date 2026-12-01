@@ -36,6 +36,7 @@
 - **Protocol:** Newline-terminated ASCII commands:
   - `L <0..100>\n` — Audio RMS envelope level (sent every 50 ms) mapped to breathing speed & brightness.
   - `H <0..255>\n` — IMU roll tilt angle mapped to HSV color hue.
+<img width="1280" height="2275" alt="4777193291873798a701e1aa5ffef131" src="https://github.com/user-attachments/assets/4373d752-249f-4dec-935e-fb6452e75ce9" />
 
 ---
 
@@ -52,12 +53,34 @@
 | 100 % | ~3.30 A+ | 4.78 V | No | Supply sag risk; capped in firmware |
 
 - **Why 1/16 Scan Differs from WS2812B:** Unlike WS2812B strips where each LED latches its own PWM state over a single data wire, a 1/16-scan HUB75 matrix multiplexes 32 rows into 16 pairs (row `n` and row `n+16` lit simultaneously via `R1/G1/B1` and `R2/G2/B2`). Only 1/16 of the LEDs are energized at any instant, requiring continuous high-speed I2S DMA refreshing; phone cameras capture rolling-shutter beat bands against this multiplex scan rate.
+![Uploading 4777193291873798a701e1aa5ffef131.jpg…]()
+ ### 25 %
+ <img width="1080" height="1919" alt="e0e1bbaf768b0910bab1852ab65c6250" src="https://github.com/user-attachments/assets/6327f42b-0c85-46c1-ab20-f92d24b93b35" />
+ ### 50 %
+ <img width="1080" height="1919" alt="b7751a6942a575011092faf74791e1e3" src="https://github.com/user-attachments/assets/0478ff6a-34d4-465b-9dc3-f304384733c6" />
+
+ ### 75 %
+<img width="1080" height="1919" alt="3b5cec463216f2eea83f52e1943619be" src="https://github.com/user-attachments/assets/4e5703dd-7373-4ce1-969c-d742736b82d8" />
+
+ ### 100 %
+ <img width="1080" height="1919" alt="c62a91d90cbfb34c8bf3a4957100126f" src="https://github.com/user-attachments/assets/a9b98c1e-5fdd-493b-abdf-31d06ab28f55" />
 
 ---
+##  Task 2 — 
 
+https://github.com/user-attachments/assets/18cca1c7-530c-4776-83a0-22f05bdbb7e6
+
+
+
+https://github.com/user-attachments/assets/7daf2228-944f-4cb2-822d-7321c10c4784
+
+
+
+---
 ## 🎮 Task 3 — Play Hook & Interaction
 - **Story Hook:** *"Someone wants to play expressive music in a quiet museum corner without knowing music theory, because tilting a glowing pocket wand lets anyone intuitively feel pitch through color and sound."*
 - See [`task3-play/README.md`](./task3-play/README.md) for the five-line design note and demo video link.
+
 
 ---
 
