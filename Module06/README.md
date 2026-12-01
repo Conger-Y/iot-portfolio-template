@@ -1,4 +1,23 @@
 ﻿# Module 6 — LED Animation, Sound & Interactive Installations
+ ## 🎯 Learning Goals
+
+Through designing, debugging, and documenting this module, we achieved four core engineering objectives:
+
+1. **Multiplexed Matrix Driving & Low-Level Hardware Debugging (`Task 1`)**
+   * Mastered the architectural differences between **1/16-scan HUB75 LED matrices** (continuous high-speed I2S DMA scanning) and single-wire addressable strips like WS2812B (latched per-pixel PWM).
+   * Verified physical pinouts against mirrored flat-ribbon layouts (**View B**), avoided boot-strapping pin conflicts by reassigning `G2` from `GPIO 12` to `GPIO 21`, enforced brightness ceilings (`setBrightness8(96)`) within the 5 V 4 A power budget, and followed strict power-up/down sequencing to prevent GPIO parasitic back-feeding.
+
+2. **Decoupled Two-Controller Architecture & Non-Blocking Communication (`Task 2`)**
+   * Separated real-time I2S DMA display rendering (30-pin ESP32 DevKit) from sensor sampling (I2S MEMS microphone and BMI270 IMU on the M5StickC-S3) to eliminate interrupt and DMA contention.
+   * Implemented a lightweight, newline-terminated ASCII UART protocol (`115200 baud`, `L <level>` and `H <hue>`) paired with a non-blocking `millis()` render loop that degrades gracefully to an autonomous breathing cycle if the serial link disconnects.
+
+3. **Multimodal Mapping & User-Centered Interaction Design (`Task 3`)**
+   * Translated continuous physical inputs (roll tilt angle and button gating) into synchronized visual (HSV color/brightness) and auditory (frequency synthesis) feedback.
+   * Engineered around hardware constraints—using `BtnA` to gate speaker output and avoid the ES8311 codec's half-duplex mic/speaker conflict—while framing the **Tilt Theremin** with a clear **Story Hook** for zero-instruction playability.
+
+4. **Reproducible Documentation & Collaborative Reflection (`Task 4 & 5`)**
+   * Maintained repository hygiene by excluding build artifacts (`.pio/`) via `.gitignore` and keeping pinout tables, current measurements, and firmware implementations strictly synchronized.
+   * Evaluated real-world installation constraints (thermal dissipation, strain relief, fault tolerance) and consolidated debugging insights (`ref06.md`) through structured pod peer review.
 
 ## 📁 Repository Structure
 - [`task1-panel/`](./task1-panel/) — 32×32 HUB75 panel bring-up, signal removal diagnostics, and power budget analysis.
