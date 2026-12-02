@@ -1,5 +1,14 @@
 ﻿# Module 07 – Actuators, Closed-Loop Control & MQTT Connectivity
 
+## Learning Goals
+By completing this module, the following core engineering competencies were achieved:
+1. **Actuator Driving & Electrical Characterization:** Master H-bridge direction/PWM control for DC motors, PWM pulse-width mapping and mechanical end-stop optimization for micro servos (`SG90`), full-step vs. half-step sequencing for unipolar stepper motors (`28BYJ-48`), and series current / thermal dissipation ($P = I^2 R$) measurements.
+2. **Closed-Loop Sensor-Actuator Control & Hysteresis:** Implement real-time closed-loop state machines combining ultrasonic distance feedback (`RCWL-1601`) with servo actuation, applying dual-threshold hysteresis dead-bands (`7.0 cm`) to eliminate boundary chattering.
+3. **Fail-Safe Interlocks & Thermal Protection:** Design software safety interlocks that force actuators into safe states upon sensor timeout/disconnection, and protect high-power inductive loads (`12 V` electromagnetic lock) using relay isolation, `DS18B20` temperature monitoring, cooldown lockouts, and automatic energize timeouts.
+4. **IoT Telemetry & Bidirectional MQTT Communication:** Establish reliable `2.4 GHz` Wi-Fi and MQTT (`broker.hivemq.com`) connectivity on `ESP32` for live numeric telemetry publishing (`hsbi/conger/m7`), mobile dashboard visualization (`IoT MQTT Panel`), and remote command subscription.
+5. **Embedded Project Workflow & Version Control:** Structure multi-task embedded projects in `PlatformIO` and maintain reproducible lab documentation via `Git` and `GitHub`.
+
+---
 ## 1. Overview
 This module covers the hardware interfacing, electrical characterization, safety interlock design, and IoT cloud integration of common electromechanical actuators using **Arduino UNO R4 WiFi** and **ESP32**:
 1. **Task 1 (`task1-motors`):** DC Motor (Didacta Uno-F5 Dual H-Bridge), SG90 Micro Servo, and 28BYJ-48 Unipolar Stepper Motor (ULN2003).
@@ -85,3 +94,4 @@ This module covers the hardware interfacing, electrical characterization, safety
 ### 5.2 Verification
 * **ESP32 Serial Monitor:** Confirmed Wi-Fi IP assignment, `[MQTT] Connected!`, and periodic publishing `[MQTT TX] Topic: hsbi/conger/m7 | Payload: 23.5 (OK)`.
 * **Mobile Client (IoT MQTT Panel):** Dashboard `Module07` (`Sensor value: hsbi/conger/m7`) connected with cloud status active and displayed live updating values (`23.5`) with receive timestamps.
+
