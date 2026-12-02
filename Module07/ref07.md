@@ -1,7 +1,7 @@
 ﻿# Module 07 – Actuators, Closed-Loop Control & MQTT Connectivity
 
 ## 1. Overview
-This module covers the hardware interfacing, characterization, safety interlock design, and IoT cloud integration of common electromechanical actuators using **Arduino UNO R4 WiFi** and **ESP32**:
+This module covers the hardware interfacing, electrical characterization, safety interlock design, and IoT cloud integration of common electromechanical actuators using **Arduino UNO R4 WiFi** and **ESP32**:
 1. **Task 1 (`task1-motors`):** DC Motor (Didacta Uno-F5 Dual H-Bridge), SG90 Micro Servo, and 28BYJ-48 Unipolar Stepper Motor (ULN2003).
 2. **Task 2 (`task2-sensor-loop`):** Closed-loop control combining an RCWL-1601 ultrasonic distance sensor with an SG90 servo actuator, featuring hysteresis dead-band filtering and fail-safe timeout interlocks.
 3. **Task 3 (`task3-lock`):** 12 V electromagnetic solenoid lock driven via isolated relay switching, thermal rise monitoring (DS18B20), and automatic timeout cut-off protection.
@@ -9,19 +9,26 @@ This module covers the hardware interfacing, characterization, safety interlock 
 
 ---
 
-## 2. Task 1 – Motor Characterization & Electrical Measurements
+## 2. Task 1 – Motor Characterization & Current Measurements
 
-### 2.1 DC Motor (H-Bridge Truth Table & Stall Test)
+### 2.1 DC Motor (H-Bridge Truth Table & Current Measurements)
 * **Hardware:** Arduino UNO R4 WiFi + Didacta Uno-F5 Dual H-Bridge Shield (`M1_A = D3`, `M1_B = D5`).
-* **Control Verification:**
-  * Forward (`f`): `D3 = HIGH`, `D5 = LOW`
-  * Reverse (`r`): `D3 = LOW`, `D5 = HIGH`
-  * Stop (`s`): `D3 = LOW`, `D5 = LOW`
-  * PWM Speed Control (`p<0..255>`): Smooth duty-cycle speed modulation verified via serial commands.
-* **Current Behavior:** Verified no-load running current vs. brief (≤ 1 s) stall current spike, confirming why H-bridge current rating and short stall durations are critical to prevent driver thermal overload.
+* **Truth Table & Measured Supply Current (Series Ammeter):**
+
+| Command | Mode | Logic State | Measured Current |
+| :--- | :--- | :--- | :--- |
+| `f` | Forward (Full Speed) | `D3 = HIGH`, `D5 = LOW` | `0.06 A` |
+| `r` | Reverse (Full Speed) | `D3 = LOW`, `D5 = HIGH` | `0.06 A` |
+| `p130` | PWM Speed Control (~51% duty) | `D3 = PWM(130)`, `D5 = LOW` | `0.06 A` |
+| `s` | Stop / Coast | `D3 = LOW`, `D5 = LOW` | `0.00 A` |
+
+* **Measurement Note:** An initial reading mistakenly recorded voltage instead of series current; re-measuring in series confirmed a steady no-load operating current of `0.06 A` across `f`, `r`, and `p130`.
 
 ### 2.2 SG90 Micro Servo
 * **Hardware:** `5 V` supply, common `GND`, PWM signal on `GPIO 13` / `D9` (`50 Hz`, `500–2400 µs`).
+* **Measured Current:**
+  * Active actuation (`a0`): `0.16 A`
+  * Stationary / idle (`s`): `0.00 A`
 * **Mechanical Limit Observation:** Setting `0°` (`500 µs`) caused slight gear jitter against the internal physical stop; adjusting the closed angle to `15°` (`~600 µs`) and open angle to `105°` eliminated idle vibration.
 
 ### 2.3 28BYJ-48 Stepper Motor (ULN2003 Driver)
