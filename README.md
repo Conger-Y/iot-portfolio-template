@@ -8,7 +8,7 @@ My partner is [Sihan Liu](https://github.com/liusihan54/iot-portfolio-templateSi
 
 In my team for the final project, I also had the following members:
 -  Haoxuan Liang, [portfolio link](https://github.com/yusuaois/iot-portfolio)
-- <replace Xuhong Ye>, [portfolio link](https://github.com/partner/iot-portfolio)
+-  Xuhong Ye, [portfolio link](https://github.com/partner/iot-portfolio)
 
 Our team final project repository is [here](https://github.com/somewhere/final-iot-project)
 
