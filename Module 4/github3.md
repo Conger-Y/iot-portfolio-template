@@ -16,7 +16,7 @@ Through multi-fluid experimental characterization, calibration modeling, and com
    * Account for non-cylindrical container geometry, verifying that half liquid depth in a tapered vessel corresponds to `40.3%` of full volume rather than `50%`.
 5. **Engineering Trade-Offs & Maritime/Industrial Sensor Selection:**
    * Synthesize fluid properties (conductivity, turbidity, bio-fouling risk) and environmental dynamics (sloshing) into a structured selection matrix, justifying industrial best practices such as perforated stilling pipes (baffle tubes) for ultrasonic/radar tank gauges and external load cells for fouling-prone process vessels.
-<img width="1280" height="1706" alt="aec9b1edacb80062622853c64adb15bc" src="https://github.com/user-attachments/assets/4b8b4100-4f5e-44a6-9d75-900e3cc77ad5" />
+
 
 ## Overview
 
