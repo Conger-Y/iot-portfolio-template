@@ -1,14 +1,14 @@
 ﻿# Module 08 — Task C: Hardware Verification, Sensor Calibration & Power Measurement
 
 ## 1. Team Architecture & Repository Navigation
-This module documents **Part C (Hardware Verification & Empirical Measurements)** of our four-person group project [**`mc-motion-controller`**](https://github.com/haoxuanliang06/mc-motion-controller) (Motion-Controlled Minecraft 1.21.1 Interface). To inspect the complete system and my teammates' modules, use the direct links below:
+This module documents **Part C (Hardware Verification & Empirical Measurements)** of our four-person group project **`mc-motion-controller`** (Motion-Controlled Minecraft 1.21.1 Interface). To inspect the complete system and my teammates' repositories, use the direct links below:
 
-| Role / Module | Teammate | Scope & Responsibilities | Repository Links |
+| Role / Module | Teammate | Scope & Responsibilities | Repository & Code Links |
 |---|---|---|---|
-| **Core & Hub** | Haoxuan Liang | System architecture, ESP-NOW protocol, Hub Stick firmware, PC Python bridge & Minecraft server | [Hub Firmware](https://github.com/haoxuanliang06/mc-motion-controller/tree/main/firmware/hub) · [PC Bridge](https://github.com/haoxuanliang06/mc-motion-controller/tree/main/pc-bridge) · [Protocol Docs](https://github.com/haoxuanliang06/mc-motion-controller/blob/main/docs/protocol.md) |
-| **Task A** | Sihan Liu | Shared hand firmware base, IMU motion/gesture detection & Left-hand controller logic | [Hand Firmware](https://github.com/haoxuanliang06/mc-motion-controller/tree/main/firmware/hand) · [Hand README](https://github.com/haoxuanliang06/mc-motion-controller/blob/main/firmware/hand/README.md) |
-| **Task B** | Hongye Xu | Right-hand controller logic, ToF distance gesture integration & WS2812B feedback | [Hand Firmware](https://github.com/haoxuanliang06/mc-motion-controller/tree/main/firmware/hand) · [Team Split Docs](https://github.com/haoxuanliang06/mc-motion-controller/blob/main/docs/team.md) |
-| **Task C (Mine)** | **Conger Yang** | I2C bus scan & ID register checks (R19), VL53L0X ToF ruler calibration, WS2812B current/power measurement (R20) | [Requirements & Tables](https://github.com/haoxuanliang06/mc-motion-controller/blob/main/docs/requirements.md) · [I2C Scan Tool](https://github.com/haoxuanliang06/mc-motion-controller/tree/main/firmware/tools/i2c-scan) |
+| **Core & Hub** | Haoxuan Liang | System architecture, ESP-NOW protocol, Hub Stick firmware, PC Python bridge & Minecraft server | [Fork Repository](https://github.com/yusuaois/mc-motion-controller) · [Hub Firmware](https://github.com/yusuaois/mc-motion-controller/tree/main/firmware/hub) · [PC Bridge](https://github.com/yusuaois/mc-motion-controller/tree/main/pc-bridge) · [Protocol Docs](https://github.com/yusuaois/mc-motion-controller/blob/main/docs/protocol.md) |
+| **Task A** | Sihan Liu | Shared hand firmware base, IMU motion/gesture detection & Left-hand controller logic | [Fork Repository](https://github.com/liusihan54/mc-motion-controller) · [Hand Firmware](https://github.com/liusihan54/mc-motion-controller/tree/main/firmware/hand) · [Hand README](https://github.com/liusihan54/mc-motion-controller/blob/main/firmware/hand/README.md) |
+| **Task B** | Hongye Xu | Right-hand controller logic, ToF distance gesture integration & WS2812B feedback | [Fork Repository](https://github.com/Hunk-501/mc-motion-controller) · [Hand Firmware](https://github.com/Hunk-501/mc-motion-controller/tree/main/firmware/hand) · [Team Split Docs](https://github.com/Hunk-501/mc-motion-controller/blob/main/docs/team.md) |
+| **Task C (Mine)** | **Conger Yang** | I2C bus scan & ID register checks (R19), VL53L0X ToF ruler calibration, WS2812B current/power measurement (R20) | [I2C Scan Code](code/i2c_scan_main.cpp) · [ToF Raw Log](tof_raw_log.csv) · [Requirements Docs](https://github.com/yusuaois/mc-motion-controller/blob/main/docs/requirements.md) |
 
 ---
 
@@ -25,7 +25,7 @@ This module documents **Part C (Hardware Verification & Empirical Measurements)*
   - **VL53L0X (`0x29`):** Model ID register `0xC0` returned `0xEE` (**PASS**)
 
 ## 4. VL53L0X Distance Calibration ([`tof_raw_log.csv`](tof_raw_log.csv))
-- Calibrated the VL53L0X ToF distance sensor against a physical reference ruler across three target distances (`48.0 mm`, `163.08 mm`, and `279.4 mm`) at 50 Hz sampling rate, logging raw telemetry into [`tof_raw_log.csv`](tof_raw_log.csv) and documenting the full error table in [`docs/requirements.md`](https://github.com/haoxuanliang06/mc-motion-controller/blob/main/docs/requirements.md).
+- Calibrated the VL53L0X ToF distance sensor against a physical reference ruler across three target distances (`48.0 mm`, `163.08 mm`, and `279.4 mm`) at 50 Hz sampling rate, logging raw telemetry into [`tof_raw_log.csv`](tof_raw_log.csv) and documenting the full error table in `docs/requirements.md`.
 
 ## 5. R20 WS2812B Current & Power Measurement (EXT5V Rail)
 - Measured in series on the 5 V supply rail (`EXT5V`) using a digital multimeter on the `10 A DC` range (`0.01 A` resolution):
