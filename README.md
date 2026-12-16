@@ -26,7 +26,7 @@ My personal profile and expectations, you can find [here](Module01/README.md#tas
 - [Module 7 – Motors & Motion Actuators](https://github.com/Conger-Y/iot-portfolio-template/tree/main/Module07), 
   [Reflection 7]([Reflections/ref07.md](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Reflections/ref07.md))
 - [Module 8 – Final Project Studio: From Story to Characterized System](Module01/README.md), 
-  [Reflection 8]([Reflections/ref08.md](Reflections/ref08.md)).
+  [Reflection 8]([Reflections/ref08.md](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Reflections/ref08.md)).
 
 ## Miscellanious
 
