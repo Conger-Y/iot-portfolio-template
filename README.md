@@ -23,10 +23,11 @@ My personal profile and expectations, you can find [here](Module01/README.md#tas
 - [Module 5 – LEDs & Light as Output](Module05/module_05_lab_report%20%281%29.md), [Reflection 5](Reflections/ref05.md)
 - [Module 6 – LED Animation, Sound & Interactive Installations](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Module06/README.md), 
   [Reflection 6]([Reflections/ref06.md](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Reflections/ref06.md))
-- [Module 7 – Motors & Motion Actuators](https://github.com/Conger-Y/iot-portfolio-template/tree/main/Module07), 
-  [Reflection 7]([Reflections/ref07.md](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Reflections/ref07.md))
-- [Module 8 – Final Project Studio: From Story to Characterized System](https://github.com/Conger-Y/iot-portfolio-template/tree/main/Module08), 
-  [Reflection 8]([Reflections/ref08.md](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Reflections/ref08.md)).
+- [Module 7 – Motors & Motion Actuators](https://github.com/Conger-Y/iot-portfolio-template/tree/main/Module07),
+  [Reflection 7](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Reflections/ref07.md)
+- [Module 8 – Final Project Studio: From Story to Characterized System](https://github.com/Conger-Y/iot-portfolio-template/tree/main/Module08),
+  [Reflection 8](https://github.com/Conger-Y/iot-portfolio-template/blob/main/Reflections/ref08.md).
+
 
 ## Miscellanious
 
