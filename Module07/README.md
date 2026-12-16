@@ -45,7 +45,7 @@ This module covers the hardware interfacing, electrical characterization, safety
   * Full-step mode (`f2048`): 2048 steps per `360°` shaft revolution, higher holding torque.
   * Half-step mode (`h4096`): 4096 steps per `360°` shaft revolution, smoother angular resolution.
 * **Thermal Observation:** Noticeable coil warming occurs during stationary holding when phase coils remain energized without releasing pins (`LOW`), illustrating static holding current dissipation ($P = I^2 R$).
-
+### ** Task1 Picture: ** :https://github.com/liusihan54/iot-portfolio-templateSihan/tree/main/Module07
 ---
 
 ## 3. Task 2 – Ultrasonic Closed-Loop Control (`task2-sensor-loop`)
@@ -63,7 +63,7 @@ This module covers the hardware interfacing, electrical characterization, safety
 | **Normal Loop Response** | Hand moves `< 15.0 cm` (`14.6 cm`, `13.1 cm`), then retreats `> 22.0 cm` (`36.2 cm`, `29.2 cm`) | `[ACTION]` logs printed; servo smoothly transitions to `OPEN` and resets to `CLOSED` | Closed-loop sensor-actuator feedback |
 | **Hysteresis Dead-Band** | Target fluctuates inside `15.2 cm – 18.7 cm` | `[HOLD]` logged continuously; servo remains completely stationary without chattering | **Hysteresis** eliminates boundary oscillation |
 | **Sensor Fault / Timeout** | Echo wire disconnected or object inside `< 2 cm` blind zone | `[SAFETY] Echo timeout / out-of-range -> Forced CLOSED` printed; servo forced to safe closed position | **Safety Interlock (Fail-Safe)** prevents runaway actuation |
-
+### **Task2 Video:https://github.com/liusihan54/iot-portfolio-templateSihan/tree/main/Module07**
 ---
 
 ## 4. Task 3 – 12 V Electromagnetic Lock & Thermal Protection (`task3-lock`)
@@ -79,7 +79,7 @@ This module covers the hardware interfacing, electrical characterization, safety
 * **Interlock & Timeout Protection:**
   * Sending repeat activation commands (`t` / `o`) during active operation, cooldown, or sensor error (`-127.00 °C` transient disconnect) immediately triggers `Request rejected`.
   * Auto-release timer (`MAX_ENERGIZE_MS = 5000 ms` / `60000 ms`) cuts relay power automatically (`[SAFETY] Energize timeout reached -> Auto OFF`), preventing coil overheating.
-
+### **Task3 Video:https://github.com/liusihan54/iot-portfolio-templateSihan/tree/main/Module07**
 ---
 
 ## 5. Task 4 – MQTT Connectivity & Mobile Dashboard (`task4-connectivity`)
@@ -94,4 +94,4 @@ This module covers the hardware interfacing, electrical characterization, safety
 ### 5.2 Verification
 * **ESP32 Serial Monitor:** Confirmed Wi-Fi IP assignment, `[MQTT] Connected!`, and periodic publishing `[MQTT TX] Topic: hsbi/conger/m7 | Payload: 23.5 (OK)`.
 * **Mobile Client (IoT MQTT Panel):** Dashboard `Module07` (`Sensor value: hsbi/conger/m7`) connected with cloud status active and displayed live updating values (`23.5`) with receive timestamps.
-
+### **Task4 Pictures:https://github.com/liusihan54/iot-portfolio-templateSihan/tree/main/Module07**
