@@ -35,3 +35,10 @@ This module documents **Part C (Hardware Verification & Empirical Measurements)*
 | `I0` (Idle) | 0 / 8 | — | 0.00 A (< 10 mA) | < 50 mW | Below 10 A range resolution floor |
 | `I50` (Half) | 4 / 8 | 16 / 32 | 0.00 A (< 10 mA) | < 50 mW | Below 10 A range resolution floor |
 | `I100` (Full) | 8 / 8 | 32 (Max) | 0.01 A (10 mA) | 50 mW | Peak load well within StickS3 EXT5V limit |
+
+
+
+
+https://github.com/user-attachments/assets/05f2d372-da91-46a1-a284-ef7cc64dd00e
+
+
